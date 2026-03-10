@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>InstaSip | Instagram Profile to S3 Pipeline</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="background-glassmorphism">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+  </div>
+
+  <main class="container">
+    <header>
+      <h1>InstaSip</h1>
+      <p>Transform any Instagram URL into an automated S3 media catalog pipeline.</p>
+      <div id="configInfo" style="margin-top: 1rem; font-size: 0.9rem; padding: 0.5rem; border-radius: 8px; background: rgba(0,0,0,0.2); display: inline-block;">
+        <span id="configStatus">Checking configuration...</span>
+      </div>
+    </header>
+
+    <div class="glass-card scraper-box">
+      <form id="scrapeForm" class="input-group">
+        <input type="text" id="urlInput" placeholder="https://instagram.com/nature" required />
+        <button type="submit" id="submitBtn">Pipelinify ⚡</button>
+      </form>
+    </div>
+
+    <!-- Progress Tracker (Hidden initially) -->
+    <div class="glass-card status-box hidden" id="statusContainer">
+      <div class="status-header">
+        <h3 id="statusTitle">Initializing...</h3>
+        <span class="badge" id="statusBadge">Starting</span>
+      </div>
+      
+      <p id="statusMessage" class="status-msg">Contacting servers...</p>
+      
+      <div class="progress-bar-container">
+        <div class="progress-bar" id="progressBar"></div>
+      </div>
+    </div>
+
+    <!-- Result Gallery (Hidden initially) -->
+    <div id="galleryContainer" class="hidden">
+      <div class="gallery-header">
+        <h2>Uploaded S3 Media</h2>
+      </div>
+      <div class="grid" id="mediaGrid">
+        <!-- Media items will be injected here -->
+      </div>
+    </div>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
